@@ -290,12 +290,13 @@ const portfolioData = {
       id: "cert-bnsp",
       title: "Junior Web Programmer",
       issuer: "Badan Nasional Sertifikasi Profesi (BNSP) - LSP UPN Veteran Jawa Timur",
-      validity: "2025 - 2028",
+      validity: "15 Desember 2025 - 2028",
       type: "Sertifikasi Nasional",
       badge: "BNSP Resmi",
+      credentialId: "No: 62010.2513.3.0008250.2025 • Reg: J.1030.02327.2025",
       icon: "award",
       description: "Pengujian kompetensi nasional mencakup pemahaman arsitektur pemrograman web, logika algoritma, database relational, serta implementasi standar industri.",
-      image: null
+      image: "assets/cert-bnsp.jpg"
     }
   ],
 

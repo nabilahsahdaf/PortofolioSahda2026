@@ -92,6 +92,7 @@ async function runTests() {
       '/assets/project-agrofriend.jpg',
       '/assets/project-paddlepals.jpg',
       '/assets/cert-ept.jpg',
+      '/assets/cert-bnsp.jpg',
       '/assets/cert-magang-diskominfo.jpg',
       '/assets/cert-msib-infinite-learning.jpg',
       '/assets/cert-msib-kemendikbud.jpg',
@@ -133,6 +134,7 @@ async function runTests() {
       assert(browserOutput.includes('Infinite Learning'), 'Browser berhasil me-render timeline pengalaman kerja');
       assert(browserOutput.includes('assets/cert-lomba-uiux-itase.jpg'), 'Browser berhasil me-render sertifikat lomba UI/UX ITASE 5.0');
       assert(browserOutput.includes('Semi Finalis UI/UX Design Competition'), 'Browser berhasil me-render prestasi Semi Finalis UI/UX');
+      assert(browserOutput.includes('assets/cert-bnsp.jpg'), 'Browser berhasil me-render sertifikat BNSP Junior Web Programmer');
       assert(browserOutput.includes('(Lulus)'), 'Browser berhasil me-render keterangan pendidikan kuliah Lulus');
     } else {
       console.log('  ⚠️ Edge path tidak ditemukan, melewatkan uji headless Edge.');
