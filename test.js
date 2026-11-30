@@ -148,6 +148,8 @@ async function runTests() {
       assert(browserOutput.includes('https://doi.org/10.31004/innovative.v4i3.11768'), 'Browser berhasil me-render publikasi jurnal Logistock');
       assert(browserOutput.includes('https://doi.org/10.62017/tektonik.v1i2.662'), 'Browser berhasil me-render publikasi jurnal PPDIOO Wonoayu');
       assert(browserOutput.includes('https://doi.org/10.59188/jcs.v2i6.399'), 'Browser berhasil me-render publikasi jurnal Dampak Teknologi Digital');
+      assert(browserOutput.includes('Terindeks SINTA 4') && browserOutput.includes('Terindeks SINTA 5'), 'Browser berhasil me-render keterangan indeks SINTA 4 dan SINTA 5 pada jurnal terakreditasi');
+      assert((browserOutput.match(/pub-sinta-pill/g) || []).length === 2, 'Hanya 2 jurnal terakreditasi SINTA yang menampilkan badge SINTA');
       assert(browserOutput.includes('(Lulus)'), 'Browser berhasil me-render keterangan pendidikan kuliah Lulus');
     } else {
       console.log('  ⚠️ Edge path tidak ditemukan, melewatkan uji headless Edge.');

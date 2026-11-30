@@ -775,7 +775,10 @@ function renderPublications(publications) {
         <div class="pub-body">
           <div class="pub-meta-row">
             <span class="pub-journal-name">${pub.journal}${pub.volumeIssue ? ` • ${pub.volumeIssue}` : ""}</span>
-            <span class="pub-role-pill ${isLeadAuthor ? "lead" : ""}">${pub.authorRole}</span>
+            <div class="pub-badges-group">
+              ${pub.sinta ? `<span class="pub-sinta-pill">Terindeks ${pub.sinta}</span>` : ""}
+              <span class="pub-role-pill ${isLeadAuthor ? "lead" : ""}">${pub.authorRole}</span>
+            </div>
           </div>
           <h3 class="pub-title">${pub.title}</h3>
           <p class="pub-authors">Penulis: ${highlightedAuthors}</p>
