@@ -68,6 +68,7 @@ async function runTests() {
     assert(htmlStr.includes('id="typewriter-text"'), 'HTML memuat elemen typewriter-text');
     assert(htmlStr.includes('id="projects"'), 'HTML memuat section #projects');
     assert(htmlStr.includes('id="certification"'), 'HTML memuat section #certification');
+    assert(htmlStr.includes('id="btn-hero-cv"') && htmlStr.includes('assets/CV-Nabilah-Sahda-Firjatullah.pdf'), 'HTML bagian Home memuat tombol CV');
 
     // 2. Test Stylesheet (/styles.css)
     const resCss = await fetchUrl('/styles.css');
@@ -108,7 +109,12 @@ async function runTests() {
       assert(resAsset.statusCode === 200 && resAsset.body.length > 0, `GET ${assetPath} tersedia (${resAsset.body.length} bytes)`);
     }
 
-    // 6. Test Non-Existent File (404)
+    // 6. Test CV PDF Endpoint
+    const resCv = await fetchUrl('/assets/CV-Nabilah-Sahda-Firjatullah.pdf');
+    assert(resCv.statusCode === 200 && resCv.body.length > 0, `GET /assets/CV-Nabilah-Sahda-Firjatullah.pdf tersedia (${resCv.body.length} bytes)`);
+    assert(resCv.headers['content-type'] === 'application/pdf', 'Content-Type file CV adalah application/pdf');
+
+    // 7. Test Non-Existent File (404)
     const res404 = await fetchUrl('/not-existing-file.html');
     assert(res404.statusCode === 404, 'GET file yang tidak ada mengembalikan 404 Not Found');
 
@@ -135,6 +141,7 @@ async function runTests() {
       assert(browserOutput.includes('assets/cert-lomba-uiux-itase.jpg'), 'Browser berhasil me-render sertifikat lomba UI/UX ITASE 5.0');
       assert(browserOutput.includes('Semi Finalis UI/UX Design Competition'), 'Browser berhasil me-render prestasi Semi Finalis UI/UX');
       assert(browserOutput.includes('assets/cert-bnsp.jpg'), 'Browser berhasil me-render sertifikat BNSP Junior Web Programmer');
+      assert(browserOutput.includes('assets/CV-Nabilah-Sahda-Firjatullah.pdf'), 'Browser berhasil memuat tautan file CV di bagian Home');
       assert(browserOutput.includes('(Lulus)'), 'Browser berhasil me-render keterangan pendidikan kuliah Lulus');
     } else {
       console.log('  ⚠️ Edge path tidak ditemukan, melewatkan uji headless Edge.');

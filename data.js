@@ -21,7 +21,7 @@ const portfolioData = {
     email: "nabilahsahdaf@gmail.com",
     phone: "081288473857",
     whatsapp: "https://wa.me/6281288473857",
-    cvUrl: "#",
+    cvUrl: "assets/CV-Nabilah-Sahda-Firjatullah.pdf",
     socialLinks: {
       email: "mailto:nabilahsahdaf@gmail.com",
       whatsapp: "https://wa.me/6281288473857",

@@ -88,6 +88,21 @@ function renderHeroSection(profile) {
       </div>
     `).join("");
   }
+
+  // Bind Hero CV preview button while preserving native new-tab behavior for modified clicks
+  const cvBtn = document.getElementById("btn-hero-cv");
+  const cvUrl = profile.cvUrl && profile.cvUrl !== "#" ? profile.cvUrl : "assets/CV-Nabilah-Sahda-Firjatullah.pdf";
+  if (cvBtn) {
+    cvBtn.setAttribute("href", cvUrl);
+    if (!cvBtn.dataset.boundCv) {
+      cvBtn.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        openCvModal(cvUrl, profile.name);
+      });
+      cvBtn.dataset.boundCv = "true";
+    }
+  }
 }
 
 /* ==========================================================================
@@ -555,6 +570,74 @@ function openCertificateModal(imgSrc, title, issuer, details) {
 
 if (typeof window !== "undefined") {
   window.openCertificateModal = openCertificateModal;
+}
+
+/**
+ * Menutup modal portofolio aktif dan mengembalikan scroll halaman.
+ */
+function closePortfolioModal() {
+  const modal = document.getElementById("project-modal");
+  if (!modal) return;
+  modal.classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+/**
+ * Membuka modal pratinjau file CV (PDF) beserta tombol unduh langsung.
+ */
+function openCvModal(cvUrl, ownerName = "Nabilah Sahda Firjatullah") {
+  const modal = document.getElementById("project-modal");
+  const modalContent = document.getElementById("modal-content-area");
+  if (!modal || !modalContent || !cvUrl) return;
+
+  modalContent.innerHTML = `
+    <div class="modal-content-inner">
+      <div class="cert-modal-header" style="margin-bottom:16px;">
+        <span class="project-category-tag" style="position:static; margin-bottom:8px; display:inline-block;">Curriculum Vitae</span>
+        <h2 class="modal-project-title" style="font-size:1.35rem; margin-bottom:6px; line-height:1.3;">CV - ${ownerName}</h2>
+        <div style="font-size:0.875rem; color:var(--accent-teal); font-weight:600;">System Analyst & UI/UX Designer</div>
+      </div>
+      <div class="cv-pdf-viewer">
+        <object data="${cvUrl}#view=FitH" type="application/pdf" class="cv-pdf-object" aria-label="Pratinjau CV ${ownerName}">
+          <div class="cv-pdf-fallback">
+            <p>Pratinjau PDF tidak didukung langsung di browser ini. Silakan unduh atau buka CV pada tab baru.</p>
+            <a href="${cvUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka File CV (PDF)</a>
+          </div>
+        </object>
+      </div>
+      <div class="modal-actions-row" style="justify-content:space-between; margin-top:18px; padding-top:16px;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="${cvUrl}" download="CV-Nabilah-Sahda-Firjatullah.pdf" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Unduh CV (PDF)</span>
+          </a>
+          <a href="${cvUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>Buka di Tab Baru</span>
+          </a>
+        </div>
+        <button type="button" class="btn btn-secondary" id="cv-modal-close-btn">
+          <span>Tutup</span>
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("cv-modal-close-btn")?.addEventListener("click", closePortfolioModal);
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+if (typeof window !== "undefined") {
+  window.openCvModal = openCvModal;
 }
 
 /* ==========================================================================
