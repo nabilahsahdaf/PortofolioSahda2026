@@ -229,7 +229,7 @@ const portfolioData = {
   skillsData: {
     categories: [
       { id: "uiux", name: "UI/UX & Product Design", tagline: "Riset pengguna, arsitektur informasi, & prototipe interaktif", icon: "palette" },
-      { id: "soft", name: "System Analyst & Soft Skills", tagline: "Analisis kebutuhan sistem, pemodelan proses, & komunikasi stakeholder", icon: "workflow" },
+      { id: "soft", name: "System Analyst", tagline: "Analisis kebutuhan sistem, pemodelan proses, & komunikasi stakeholder", icon: "workflow" },
       { id: "data", name: "Data Analysis & Viz", tagline: "Pengolahan dataset, EDA, dan visualisasi dashboard interaktif", icon: "chart" },
       { id: "tech", name: "Web & Technical", tagline: "Implementasi antarmuka web modern yang responsif", icon: "code" }
     ],
@@ -241,7 +241,7 @@ const portfolioData = {
       { name: "User Flow & Wireframing", category: "uiux", level: "Advanced", icon: "git-merge", desc: "Arsitektur informasi, flowchart navigasi, & wireframe low-to-high fidelity" },
       { name: "Canva", category: "uiux", level: "Advanced", icon: "brush", desc: "Visual storytelling, aset presentasi, & tata letak buku infografis" },
 
-      // System Analyst & Soft Skills
+      // System Analyst
       { name: "Requirement Gathering & Elicitation", category: "soft", level: "Advanced", icon: "message-square", desc: "Menggali kebutuhan pengguna & bisnis menjadi spesifikasi sistem terstruktur" },
       { name: "Analytical & Critical Thinking", category: "soft", level: "Advanced", icon: "brain", desc: "Mengurai kompleksitas alur sistem menjadi solusi logis berbasis bukti" },
       { name: "Business Process & System Modeling", category: "soft", level: "Advanced", icon: "workflow", desc: "Pemetaan proses bisnis, flowchart/UML, & ketelitian dokumentasi sistem" },
