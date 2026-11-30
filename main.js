@@ -293,45 +293,89 @@ function renderSkills(skillsData) {
   const filterTabs = document.querySelectorAll("#skills-filter-tabs .filter-tab");
   if (!gridContainer || !skillsData) return;
 
-  const getSkillIconSVG = (icon) => {
-    switch (icon) {
-      case "figma":
-        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path></svg>`;
-      case "python":
-        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9H7a4 4 0 0 1 0-8h5v8zm0 6h5a4 4 0 0 1 0 8h-5v-8z"></path><circle cx="9" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle></svg>`;
-      case "database":
-        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>`;
-      case "bar-chart-2":
-      case "chart":
-        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>`;
-      case "file-spreadsheet":
-      case "table":
-        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line><line x1="10" y1="9" x2="8" y2="9"></line></svg>`;
-      case "html5":
-      case "code":
-        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`;
-      case "git-merge":
-        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M6 21V9a9 9 0 0 0 9 9"></path></svg>`;
-      case "clock":
-        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
-      default:
-        return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="m10 15 5-3-5-3v6Z"></path></svg>`;
-    }
+  const SKILL_ICON_MAP = {
+    figma: `<path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path><path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path><path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path><path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path><path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path>`,
+    palette: `<circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>`,
+    lightbulb: `<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path>`,
+    "git-merge": `<circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M6 21V9a9 9 0 0 0 9 9"></path>`,
+    brush: `<path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"></path><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"></path>`,
+    "message-square": `<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>`,
+    brain: `<path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path>`,
+    workflow: `<rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect>`,
+    users: `<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>`,
+    "check-circle": `<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>`,
+    clock: `<circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>`,
+    python: `<path d="M12 9H7a4 4 0 0 1 0-8h5v8zm0 6h5a4 4 0 0 1 0 8h-5v-8z"></path><circle cx="9" cy="5" r="1"></circle><circle cx="15" cy="19" r="1"></circle>`,
+    database: `<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>`,
+    "bar-chart-2": `<line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>`,
+    chart: `<line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>`,
+    "pie-chart": `<path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path>`,
+    "file-spreadsheet": `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line>`,
+    table: `<rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line>`,
+    html5: `<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>`,
+    css3: `<rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18"></path><path d="M9 12h12"></path>`,
+    javascript: `<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>`,
+    code: `<polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>`
   };
 
-  const renderCards = (filter = "all") => {
-    const filteredItems = filter === "all"
-      ? skillsData.items
-      : skillsData.items.filter(item => item.category === filter);
+  const getSkillIconSVG = (icon, size = 20) => {
+    const body = SKILL_ICON_MAP[icon] || SKILL_ICON_MAP.code;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+  };
 
+  const getLevelClass = (level) => (level === "Advanced" ? "advanced" : "intermediate");
+
+  const renderCards = (filter = "all") => {
+    if (filter === "all" && skillsData.categories) {
+      gridContainer.className = "skills-bento-grid";
+      gridContainer.innerHTML = skillsData.categories.map(cat => {
+        const catItems = skillsData.items.filter(item => item.category === cat.id);
+        return `
+          <div class="skill-pillar-card" data-pillar="${cat.id}">
+            <div class="skill-pillar-header">
+              <div class="skill-pillar-title-group">
+                <div class="skill-icon-box pillar">${getSkillIconSVG(cat.icon, 22)}</div>
+                <div>
+                  <h3 class="skill-pillar-title">${cat.name}</h3>
+                  <p class="skill-pillar-tagline">${cat.tagline || ""}</p>
+                </div>
+              </div>
+              <span class="skill-count-pill">${catItems.length} Skill</span>
+            </div>
+            <ul class="skill-compact-list">
+              ${catItems.map(skill => `
+                <li class="skill-compact-item">
+                  <div class="skill-compact-icon">${getSkillIconSVG(skill.icon, 16)}</div>
+                  <div class="skill-compact-info">
+                    <div class="skill-compact-top">
+                      <span class="skill-compact-name">${skill.name}</span>
+                      <span class="skill-level-badge ${getLevelClass(skill.level)}">${skill.level}</span>
+                    </div>
+                    <p class="skill-compact-desc">${skill.desc}</p>
+                  </div>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+        `;
+      }).join("");
+      return;
+    }
+
+    const filteredItems = skillsData.items.filter(item => item.category === filter);
+    gridContainer.className = "skills-grid skills-grid--compact";
     gridContainer.innerHTML = filteredItems.map(skill => `
-      <div class="skill-card" data-category="${skill.category}">
-        <div class="skill-card-top">
-          <div class="skill-icon-box">${getSkillIconSVG(skill.icon)}</div>
-          <span class="skill-level-badge">${skill.level}</span>
+      <div class="skill-card compact" data-category="${skill.category}">
+        <div class="skill-compact-card-row">
+          <div class="skill-icon-box">${getSkillIconSVG(skill.icon, 20)}</div>
+          <div class="skill-compact-card-body">
+            <div class="skill-card-top">
+              <h4 class="skill-name">${skill.name}</h4>
+              <span class="skill-level-badge ${getLevelClass(skill.level)}">${skill.level}</span>
+            </div>
+            <p class="skill-desc">${skill.desc}</p>
+          </div>
         </div>
-        <h4 class="skill-name">${skill.name}</h4>
-        <p class="skill-desc">${skill.desc}</p>
       </div>
     `).join("");
   };

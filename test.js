@@ -150,6 +150,8 @@ async function runTests() {
       assert(browserOutput.includes('https://doi.org/10.59188/jcs.v2i6.399'), 'Browser berhasil me-render publikasi jurnal Dampak Teknologi Digital');
       assert(browserOutput.includes('Terindeks SINTA 4') && browserOutput.includes('Terindeks SINTA 5'), 'Browser berhasil me-render keterangan indeks SINTA 4 dan SINTA 5 pada jurnal terakreditasi');
       assert((browserOutput.match(/pub-sinta-pill/g) || []).length === 2, 'Hanya 2 jurnal terakreditasi SINTA yang menampilkan badge SINTA');
+      assert(browserOutput.includes('Requirement Gathering &amp; Elicitation') || browserOutput.includes('Requirement Gathering & Elicitation'), 'Browser berhasil me-render soft skill System Analyst');
+      assert(browserOutput.includes('skills-bento-grid'), 'Browser berhasil me-render layout bento ringkas pada bagian Skills');
       assert(browserOutput.includes('(Lulus)'), 'Browser berhasil me-render keterangan pendidikan kuliah Lulus');
     } else {
       console.log('  ⚠️ Edge path tidak ditemukan, melewatkan uji headless Edge.');

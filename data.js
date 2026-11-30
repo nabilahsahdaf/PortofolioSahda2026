@@ -228,36 +228,39 @@ const portfolioData = {
 
   skillsData: {
     categories: [
-      { id: "uiux", name: "UI/UX & Product Design", icon: "palette" },
-      { id: "data", name: "Data Analysis & Viz", icon: "chart" },
-      { id: "tech", name: "Web & Technical", icon: "code" },
-      { id: "soft", name: "Methods & Soft Skills", icon: "bulb" }
+      { id: "uiux", name: "UI/UX & Product Design", tagline: "Riset pengguna, arsitektur informasi, & prototipe interaktif", icon: "palette" },
+      { id: "soft", name: "System Analyst & Soft Skills", tagline: "Analisis kebutuhan sistem, pemodelan proses, & komunikasi stakeholder", icon: "workflow" },
+      { id: "data", name: "Data Analysis & Viz", tagline: "Pengolahan dataset, EDA, dan visualisasi dashboard interaktif", icon: "chart" },
+      { id: "tech", name: "Web & Technical", tagline: "Implementasi antarmuka web modern yang responsif", icon: "code" }
     ],
     items: [
       // UI/UX
-      { name: "Figma", category: "uiux", level: "Advanced", icon: "figma", desc: "Design systems, auto-layout, wireframes, component variants, and interactive prototyping" },
-      { name: "UI/UX Design", category: "uiux", level: "Advanced", icon: "palette", desc: "User research, user journey, visual hierarchy, mobile & desktop layouts" },
-      { name: "Design Thinking", category: "uiux", level: "Advanced", icon: "lightbulb", desc: "Empathize, Define, Ideate, Prototype, and Usability Testing cycles" },
-      { name: "User Flow & Wireframing", category: "uiux", level: "Advanced", icon: "git-merge", desc: "Information architecture, flowchart mapping, and low-to-high fidelity wires" },
-      { name: "Canva", category: "uiux", level: "Advanced", icon: "brush", desc: "Visual storytelling, publication graphics, social media assets, and infography" },
+      { name: "Figma", category: "uiux", level: "Advanced", icon: "figma", desc: "Design system, auto-layout, component variants, & interactive prototyping" },
+      { name: "UI/UX Design", category: "uiux", level: "Advanced", icon: "palette", desc: "User research, user journey mapping, hierarki visual, & desain responsif" },
+      { name: "Design Thinking", category: "uiux", level: "Advanced", icon: "lightbulb", desc: "Siklus Empathize, Define, Ideate, Prototype, & Usability Testing" },
+      { name: "User Flow & Wireframing", category: "uiux", level: "Advanced", icon: "git-merge", desc: "Arsitektur informasi, flowchart navigasi, & wireframe low-to-high fidelity" },
+      { name: "Canva", category: "uiux", level: "Advanced", icon: "brush", desc: "Visual storytelling, aset presentasi, & tata letak buku infografis" },
+
+      // System Analyst & Soft Skills
+      { name: "Requirement Gathering & Elicitation", category: "soft", level: "Advanced", icon: "message-square", desc: "Menggali kebutuhan pengguna & bisnis menjadi spesifikasi sistem terstruktur" },
+      { name: "Analytical & Critical Thinking", category: "soft", level: "Advanced", icon: "brain", desc: "Mengurai kompleksitas alur sistem menjadi solusi logis berbasis bukti" },
+      { name: "Business Process & System Modeling", category: "soft", level: "Advanced", icon: "workflow", desc: "Pemetaan proses bisnis, flowchart/UML, & ketelitian dokumentasi sistem" },
+      { name: "Stakeholder Communication", category: "soft", level: "Advanced", icon: "users", desc: "Menjembatani komunikasi teknis antara pengguna, desainer, & developer" },
+      { name: "Cross-Functional Collaboration", category: "soft", level: "Advanced", icon: "check-circle", desc: "Kolaborasi lintas peran (Hipster, Hacker, Data) untuk keselarasan produk" },
+      { name: "Time Management & Adaptability", category: "soft", level: "Advanced", icon: "clock", desc: "Pengelolaan prioritas deliverables agar proyek selesai tepat waktu & presisi" },
 
       // Data
-      { name: "Data Analysis & EDA", category: "data", level: "Intermediate", icon: "table", desc: "Exploratory data analysis, statistical summarization, pattern discovery" },
-      { name: "Python", category: "data", level: "Intermediate", icon: "python", desc: "Data manipulation with Pandas, data cleaning, and Google Colab scripts" },
-      { name: "SQL & MySQL", category: "data", level: "Intermediate", icon: "database", desc: "Relational database queries, data aggregation, filtering, and joining tables" },
-      { name: "Looker Studio", category: "data", level: "Advanced", icon: "bar-chart-2", desc: "Interactive dashboards, real-time KPI cards, geospatial and trend charts" },
-      { name: "Microsoft Excel", category: "data", level: "Advanced", icon: "file-spreadsheet", desc: "Formulas (VLOOKUP/XLOOKUP), pivot tables, data formatting, and charts" },
-      { name: "Data Visualization", category: "data", level: "Advanced", icon: "pie-chart", desc: "Communicating complex datasets through clean charts and infographical books" },
+      { name: "Looker Studio", category: "data", level: "Advanced", icon: "bar-chart-2", desc: "Dashboard analitik interaktif, KPI cards, grafik tren, & peta sebaran" },
+      { name: "Data Visualization", category: "data", level: "Advanced", icon: "pie-chart", desc: "Komunikasi insight dataset kompleks melalui grafik & buku infografis" },
+      { name: "Microsoft Excel", category: "data", level: "Advanced", icon: "file-spreadsheet", desc: "Formula (VLOOKUP/XLOOKUP), pivot table, & validasi dataset" },
+      { name: "Data Analysis & EDA", category: "data", level: "Intermediate", icon: "table", desc: "Exploratory Data Analysis, ringkasan statistik, & penemuan pola tren" },
+      { name: "Python (Pandas)", category: "data", level: "Intermediate", icon: "python", desc: "Data cleaning, transformasi dataset, & skrip analisis di Google Colab" },
+      { name: "SQL & MySQL", category: "data", level: "Intermediate", icon: "database", desc: "Query database relasional, agregasi data, filter, & relasi antar tabel" },
 
       // Tech
-      { name: "HTML5", category: "tech", level: "Advanced", icon: "html5", desc: "Semantic tags, accessibility standards, SEO best practices" },
-      { name: "CSS3", category: "tech", level: "Intermediate", icon: "css3", desc: "Flexbox, CSS Grid, responsive design, animations, and variables" },
-      { name: "JavaScript", category: "tech", level: "Intermediate", icon: "javascript", desc: "DOM manipulation, fetch API, asynchronous scripting, and micro-interactions" },
-
-      // Soft Skills
-      { name: "Time Management", category: "soft", level: "Advanced", icon: "clock", desc: "Structured project planning, prioritizing deliverables, punctual submissions" },
-      { name: "Cross-Functional Collaboration", category: "soft", level: "Advanced", icon: "users", desc: "Smooth communication between designers, software developers, and analysts" },
-      { name: "Creative Problem Solving", category: "soft", level: "Advanced", icon: "sparkles", desc: "Role of Hipster: framing innovative ideas into practical user value" }
+      { name: "HTML5", category: "tech", level: "Advanced", icon: "html5", desc: "Tag semantik web, standar aksesibilitas, & fondasi SEO bersih" },
+      { name: "CSS3", category: "tech", level: "Intermediate", icon: "css3", desc: "Flexbox, CSS Grid, desain responsif, animasi, & CSS variables" },
+      { name: "JavaScript", category: "tech", level: "Intermediate", icon: "javascript", desc: "Manipulasi DOM, fetch API, scripting asinkron, & interaksi UI" }
     ]
   },
 
