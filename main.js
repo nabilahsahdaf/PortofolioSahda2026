@@ -15,6 +15,7 @@ if (typeof document !== "undefined") {
   // 1. Inisialisasi Fitur & Render
   initThemeToggle();
   initAmbientStars();
+  initInteractiveBackground();
   renderHeroSection(data.profile);
   initTypewriter(data.profile.roles);
   renderAboutSection(data.about, data.profile);
@@ -22,6 +23,7 @@ if (typeof document !== "undefined") {
   renderExperiences(data.experiences);
   renderSkills(data.skillsData);
   renderProjects(data.projects);
+  initPrototypeStudio(data.projects);
   renderEducationAndCertifications(data.education, data.certifications, data.trainings);
   renderPublications(data.publications);
   renderAchievements(data.achievements);
@@ -56,12 +58,33 @@ function initThemeToggle() {
 }
 
 /* ==========================================================================
-   3. AMBIENT BACKGROUND STARS PARTICLES (CLEAN / NO STARS)
+   3. AMBIENT BACKGROUND & CURSOR SPOTLIGHT
    ========================================================================== */
 function initAmbientStars() {
   const container = document.getElementById("stars-container");
   if (!container) return;
   container.innerHTML = "";
+}
+
+function initInteractiveBackground() {
+  const decor = document.getElementById("bg-ambient-decor");
+  if (!decor || !window.matchMedia("(pointer: fine)").matches) return;
+
+  let rafPending = false;
+  let lastX = 0;
+  let lastY = 0;
+
+  window.addEventListener("pointermove", (e) => {
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => {
+      decor.style.setProperty("--cursor-x", `${lastX}px`);
+      decor.style.setProperty("--cursor-y", `${lastY}px`);
+      rafPending = false;
+    });
+  }, { passive: true });
 }
 
 /* ==========================================================================
@@ -445,6 +468,12 @@ function renderProjects(projects) {
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </button>
             <div class="project-card-links">
+              ${["peduligula", "agrofriend", "paddlepals"].includes(p.id) ? `
+                <button type="button" class="btn-card-link-icon btn-proto-jump" data-jump-proto="${p.id}" title="Coba Prototipe Interaktif">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                  <span>Prototipe</span>
+                </button>
+              ` : ''}
               ${(p.github || (p.id === 'paddlepals' && p.link)) ? `
                 <a href="${p.github || p.link}" target="_blank" rel="noopener noreferrer" class="btn-card-link-icon" title="Repository GitHub" aria-label="Repository GitHub">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
@@ -484,6 +513,366 @@ function renderProjects(projects) {
       renderProjectCards(filter);
     });
   });
+}
+
+/* ==========================================================================
+   8B. INTERACTIVE LIVE UI/UX PROTOTYPE STUDIO
+   ========================================================================== */
+function initPrototypeStudio(projects) {
+  const stage = document.getElementById("prototype-stage");
+  const switcher = document.getElementById("prototype-switcher");
+  if (!stage || !switcher || !projects) return;
+
+  const PROTO_CONFIG = {
+    peduligula: {
+      steps: [
+        "Geser slider kadar glukosa darah untuk melihat perubahan status & rekomendasi ramah lansia.",
+        "Beralih ke tab Karbo & Obat untuk menandai asupan harian dan pengingat obat."
+      ],
+      renderMockup: renderPeduliGulaMockup
+    },
+    agrofriend: {
+      steps: [
+        "Tambahkan hasil panen ke keranjang atau tandai favorit di katalog Produk Baru Kami.",
+        "Buka tab Agro Pedia & Agro Sosial untuk melihat panduan cuaca dan komunitas petani."
+      ],
+      renderMockup: renderAgroFriendMockup
+    },
+    paddlepals: {
+      steps: [
+        "Ganti periode ringkasan (Hari Ini / Minggu Ini) untuk melihat metrik kapal & stok es.",
+        "Klik tombol status kapal atau '+ Catat Tangkapan' untuk simulasi input stok langsung."
+      ],
+      renderMockup: renderAmarineMockup
+    }
+  };
+
+  const selectPrototype = (protoId) => {
+    const project = projects.find(p => p.id === protoId) || projects[0];
+    const config = PROTO_CONFIG[protoId] || PROTO_CONFIG.peduligula;
+
+    switcher.querySelectorAll(".proto-tab").forEach(tab => {
+      const isActive = tab.getAttribute("data-proto") === protoId;
+      tab.classList.toggle("active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+    });
+
+    stage.innerHTML = `
+      <div class="proto-context-panel">
+        <div class="proto-badge-row">
+          <span class="project-badge-pill ${project.badge?.includes("Finalis") ? "award" : ""}">${project.badge || project.year}</span>
+          <span class="project-category-tag">${project.categoryLabel}</span>
+        </div>
+        <h4 class="proto-context-title">${project.title}</h4>
+        <p class="proto-context-desc">${project.summary}</p>
+        <ul class="proto-try-list">
+          ${config.steps.map(s => `<li><span class="proto-try-dot"></span><span>${s}</span></li>`).join("")}
+        </ul>
+        <div class="proto-context-actions">
+          ${project.figma ? `
+            <a href="${project.figma}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+              <span>Buka File Figma</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
+          ` : ""}
+          <button type="button" class="btn btn-sm btn-outline" id="proto-open-case-btn">Detail Case Study</button>
+        </div>
+      </div>
+      <div class="proto-device-stage" id="proto-device-mount"></div>
+    `;
+
+    document.getElementById("proto-open-case-btn")?.addEventListener("click", () => openProjectModal(project.id));
+    config.renderMockup(document.getElementById("proto-device-mount"));
+  };
+
+  switcher.querySelectorAll(".proto-tab").forEach(tab => {
+    tab.addEventListener("click", () => selectPrototype(tab.getAttribute("data-proto")));
+  });
+
+  if (!window._protoJumpAttached) {
+    document.addEventListener("click", (e) => {
+      const jumpBtn = e.target.closest("[data-jump-proto]");
+      if (!jumpBtn) return;
+      const targetProto = jumpBtn.getAttribute("data-jump-proto");
+      closePortfolioModal();
+      selectPrototype(targetProto);
+      document.getElementById("prototype-studio")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    window._protoJumpAttached = true;
+  }
+
+  selectPrototype("peduligula");
+}
+
+function renderPeduliGulaMockup(mount) {
+  if (!mount) return;
+  const state = {
+    tab: "glukosa",
+    glucose: 112,
+    carbs: new Set(["Nasi Merah (45g)"]),
+    meds: new Set(["Cek Gula Puasa (07:00)"])
+  };
+
+  const getGlucoseMeta = (val) => {
+    if (val < 140) return { label: "Normal", cls: "normal", tip: "Kadar glukosa terkontrol baik. Pertahankan pola makan seimbang." };
+    if (val <= 199) return { label: "Waspada", cls: "warn", tip: "Kadar meningkat. Batasi asupan gula & minum air putih cukup." };
+    return { label: "Tinggi", cls: "high", tip: "Segera istirahat, ikuti anjuran obat, dan konsultasi medis bila berlanjut." };
+  };
+
+  const draw = () => {
+    const meta = getGlucoseMeta(state.glucose);
+    let bodyHTML = "";
+    if (state.tab === "glukosa") {
+      bodyHTML = `
+        <div class="pg-glucose-card">
+          <div class="pg-glucose-top">
+            <div><span class="pg-glucose-val" id="pg-val-num">${state.glucose}</span> <span class="pg-glucose-unit">mg/dL</span></div>
+            <span class="pg-status-badge ${meta.cls}" id="pg-status-badge">${meta.label}</span>
+          </div>
+          <input type="range" min="75" max="250" value="${state.glucose}" class="pg-slider" id="pg-glucose-slider" aria-label="Simulasi kadar gula darah">
+          <p class="pg-tip-text" id="pg-tip-text">${meta.tip}</p>
+        </div>
+        <div class="pg-checklist">
+          <div class="pg-check-item"><span>Grafik Cek Harian</span><span id="pg-daily-reading">Pagi: ${state.glucose} mg/dL</span></div>
+          <div class="pg-check-item"><span>Obat Selesai</span><span>${state.meds.size}/3 Jadwal</span></div>
+        </div>
+      `;
+    } else if (state.tab === "karbo") {
+      const foods = ["Nasi Merah (45g)", "Sayur & Ikan (18g)", "Apel Segar (15g)"];
+      bodyHTML = `
+        <div class="pg-glucose-card">
+          <strong>Pelacakan Karbohidrat Harian</strong>
+          <p class="pg-tip-text">Terpilih: ${state.carbs.size} dari ${foods.length} porsi terencana.</p>
+        </div>
+        <div class="pg-checklist">
+          ${foods.map(f => `<button type="button" class="pg-check-item ${state.carbs.has(f) ? "done" : ""}" data-pg-carb="${f}"><span>${f}</span><span>${state.carbs.has(f) ? "✓" : "+"}</span></button>`).join("")}
+        </div>
+      `;
+    } else {
+      const meds = ["Cek Gula Puasa (07:00)", "Metformin 500mg (08:00)", "Vitamin B Kompleks (19:00)"];
+      bodyHTML = `
+        <div class="pg-glucose-card">
+          <strong>Pengingat Konsumsi Obat</strong>
+          <p class="pg-tip-text">Progres hari ini: ${state.meds.size} dari ${meds.length} jadwal.</p>
+        </div>
+        <div class="pg-checklist">
+          ${meds.map(m => `<button type="button" class="pg-check-item ${state.meds.has(m) ? "done" : ""}" data-pg-med="${m}"><span>${m}</span><span>${state.meds.has(m) ? "Diminum ✓" : "Tandai"}</span></button>`).join("")}
+        </div>
+      `;
+    }
+
+    mount.innerHTML = `
+      <div class="proto-device-phone">
+        <div class="proto-phone-notch"></div>
+        <div class="proto-phone-screen">
+          <div class="pg-topbar">
+            <span class="pg-brand">Peduli Gula</span>
+            <span class="pg-a11y-pill">Ramah Lansia</span>
+          </div>
+          <div class="pg-screen-body">${bodyHTML}</div>
+          <div class="pg-bottom-nav">
+            <button type="button" class="pg-nav-btn ${state.tab === "glukosa" ? "active" : ""}" data-pg-tab="glukosa">Glukosa</button>
+            <button type="button" class="pg-nav-btn ${state.tab === "karbo" ? "active" : ""}" data-pg-tab="karbo">Karbo</button>
+            <button type="button" class="pg-nav-btn ${state.tab === "obat" ? "active" : ""}" data-pg-tab="obat">Obat</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    mount.querySelectorAll("[data-pg-tab]").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.pgTab; draw(); }));
+    mount.querySelector("#pg-glucose-slider")?.addEventListener("input", (e) => {
+      state.glucose = Number(e.target.value);
+      const nextMeta = getGlucoseMeta(state.glucose);
+      const valEl = mount.querySelector("#pg-val-num");
+      const badgeEl = mount.querySelector("#pg-status-badge");
+      const tipEl = mount.querySelector("#pg-tip-text");
+      const dailyEl = mount.querySelector("#pg-daily-reading");
+      if (valEl) valEl.textContent = String(state.glucose);
+      if (badgeEl) {
+        badgeEl.className = `pg-status-badge ${nextMeta.cls}`;
+        badgeEl.textContent = nextMeta.label;
+      }
+      if (tipEl) tipEl.textContent = nextMeta.tip;
+      if (dailyEl) dailyEl.textContent = `Pagi: ${state.glucose} mg/dL`;
+    });
+    mount.querySelectorAll("[data-pg-carb]").forEach(b => b.addEventListener("click", () => {
+      const k = b.dataset.pgCarb;
+      state.carbs.has(k) ? state.carbs.delete(k) : state.carbs.add(k);
+      draw();
+    }));
+    mount.querySelectorAll("[data-pg-med]").forEach(b => b.addEventListener("click", () => {
+      const k = b.dataset.pgMed;
+      state.meds.has(k) ? state.meds.delete(k) : state.meds.add(k);
+      draw();
+    }));
+  };
+  draw();
+}
+
+function renderAgroFriendMockup(mount) {
+  if (!mount) return;
+  const state = {
+    tab: "beranda",
+    cart: 1,
+    favs: new Set(["Apel Fuji"]),
+    weather: "Cerah 31°C",
+    likes: 12
+  };
+  const products = [
+    { name: "Beras Dua Tani", price: "Rp 136.500 / 5kg", origin: "Cianjur" },
+    { name: "Apel Fuji", price: "Rp 48.500 / 1kg", origin: "Malang" },
+    { name: "Ubi Cilembu", price: "Rp 26.800 / 3pcs", origin: "Bandung" },
+    { name: "Kacang Merah", price: "Rp 36.000 / 1kg", origin: "Balikpapan" }
+  ];
+
+  const draw = () => {
+    let bodyHTML = "";
+    if (state.tab === "beranda") {
+      bodyHTML = `
+        <div class="af-banner">
+          <h4>Hubungkan Petani Lokal dengan Pembeli Indonesia</h4>
+          <p>Produk segar langsung dari petani mitra dengan transaksi aman.</p>
+        </div>
+        <div class="af-products-grid">
+          ${products.map(p => `
+            <div class="af-product-card">
+              <div class="af-product-top">
+                <span class="af-product-name">${p.name}</span>
+                <span class="af-product-price">${p.price}</span>
+              </div>
+              <span style="font-size:0.68rem; color:#64748b;">Asal: ${p.origin}</span>
+              <div class="af-product-actions">
+                <button type="button" class="af-btn-add" data-af-add="${p.name}">+ Keranjang</button>
+                <button type="button" class="af-btn-fav ${state.favs.has(p.name) ? "active" : ""}" data-af-fav="${p.name}">♥</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (state.tab === "pedia") {
+      const advice = state.weather === "Cerah 31°C"
+        ? "Lakukan penyiraman pagi/sore dan cek kelembapan daun stroberi secara berkala."
+        : "Pastikan drainase bedengan lancar untuk mencegah jamur akibat kelembapan tinggi.";
+      bodyHTML = `
+        <div class="af-banner">
+          <h4>Agro Pedia • Prakiraan & Panduan Tanam</h4>
+          <p>Simulasi kondisi cuaca lahan: <strong>${state.weather}</strong></p>
+        </div>
+        <div class="af-products-grid">
+          <button type="button" class="af-btn-add" data-af-weather="Cerah 31°C">Simulasi: Cerah 31°C</button>
+          <button type="button" class="af-btn-add" data-af-weather="Hujan Ringan 25°C">Simulasi: Hujan 25°C</button>
+        </div>
+        <p style="margin-top:12px; font-size:0.78rem; color:#334155; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">${advice}</p>
+      `;
+    } else {
+      bodyHTML = `
+        <div class="af-banner">
+          <h4>Agro Sosial • Komunitas Petani Lokal</h4>
+          <p>Forum berbagi teknik panen dan pengendalian hama terpadu.</p>
+        </div>
+        <div class="af-product-card">
+          <div class="af-product-top">
+            <span class="af-product-name">Petani Mitra Malang</span>
+            <button type="button" class="af-btn-fav active" id="af-like-btn">Dukung (${state.likes})</button>
+          </div>
+          <p style="font-size:0.74rem; color:#334155; margin-top:4px;">Panen stroberi minggu ini siap kirim dengan kemasan ramah lingkungan.</p>
+        </div>
+      `;
+    }
+
+    mount.innerHTML = `
+      <div class="proto-device-browser">
+        <div class="proto-browser-bar">
+          <div class="proto-browser-dots"><span></span><span></span><span></span></div>
+          <div class="proto-browser-url">agrofriend.app/${state.tab}</div>
+        </div>
+        <div class="af-navbar">
+          <span class="af-logo">AgroFriend</span>
+          <div class="af-nav-pills">
+            <button type="button" class="af-nav-pill ${state.tab === "beranda" ? "active" : ""}" data-af-tab="beranda">Beranda</button>
+            <button type="button" class="af-nav-pill ${state.tab === "pedia" ? "active" : ""}" data-af-tab="pedia">Agro Pedia</button>
+            <button type="button" class="af-nav-pill ${state.tab === "sosial" ? "active" : ""}" data-af-tab="sosial">Agro Sosial</button>
+          </div>
+          <span class="af-cart-pill">Keranjang (${state.cart})</span>
+        </div>
+        <div class="af-body">${bodyHTML}</div>
+      </div>
+    `;
+
+    mount.querySelectorAll("[data-af-tab]").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.afTab; draw(); }));
+    mount.querySelectorAll("[data-af-add]").forEach(b => b.addEventListener("click", () => { state.cart += 1; draw(); showToast(`${b.dataset.afAdd} masuk keranjang prototipe`); }));
+    mount.querySelectorAll("[data-af-fav]").forEach(b => b.addEventListener("click", () => {
+      const k = b.dataset.afFav;
+      state.favs.has(k) ? state.favs.delete(k) : state.favs.add(k);
+      draw();
+    }));
+    mount.querySelectorAll("[data-af-weather]").forEach(b => b.addEventListener("click", () => { state.weather = b.dataset.afWeather; draw(); }));
+    mount.querySelector("#af-like-btn")?.addEventListener("click", () => { state.likes += 1; draw(); });
+  };
+  draw();
+}
+
+function renderAmarineMockup(mount) {
+  if (!mount) return;
+  const state = {
+    period: "hari",
+    extraCatch: 0,
+    vessels: [
+      { name: "KM Samudra 01", catchKg: 180, status: "Siap Berlayar" },
+      { name: "KM Bahari 04", catchKg: 240, status: "Di Laut" }
+    ]
+  };
+
+  const draw = () => {
+    const baseCatch = state.period === "hari" ? 420 : 2840;
+    const iceStock = state.period === "hari" ? "65 Balok" : "410 Balok";
+    const totalKg = baseCatch + state.extraCatch;
+
+    mount.innerHTML = `
+      <div class="proto-device-browser">
+        <div class="proto-browser-bar">
+          <div class="proto-browser-dots"><span></span><span></span><span></span></div>
+          <div class="proto-browser-url">amarinedashboard.web/inventory</div>
+        </div>
+        <div class="am-body">
+          <div class="am-topbar">
+            <span class="am-title">Amarine • Fishery Stock Monitor</span>
+            <div class="af-nav-pills">
+              <button type="button" class="af-nav-pill ${state.period === "hari" ? "active" : ""}" data-am-period="hari">Hari Ini</button>
+              <button type="button" class="af-nav-pill ${state.period === "minggu" ? "active" : ""}" data-am-period="minggu">Minggu Ini</button>
+            </div>
+          </div>
+          <div class="am-kpi-grid">
+            <div class="am-kpi-card"><span class="am-kpi-label">Total Tangkapan</span><span class="am-kpi-val">${totalKg} kg</span></div>
+            <div class="am-kpi-card"><span class="am-kpi-label">Persediaan Es</span><span class="am-kpi-val">${iceStock}</span></div>
+            <div class="am-kpi-card"><span class="am-kpi-label">Kapal Aktif</span><span class="am-kpi-val">${state.vessels.length} Armada</span></div>
+          </div>
+          <div class="am-table">
+            ${state.vessels.map((v, idx) => `
+              <div class="am-row">
+                <span><strong>${v.name}</strong> • ${v.catchKg} kg</span>
+                <button type="button" class="am-status-btn ${v.status === "Di Laut" ? "sailing" : ""}" data-am-vessel="${idx}">${v.status}</button>
+              </div>
+            `).join("")}
+          </div>
+          <button type="button" class="am-quick-btn" id="am-add-catch-btn">+ Catat Tangkapan Baru (+25 kg)</button>
+        </div>
+      </div>
+    `;
+
+    mount.querySelectorAll("[data-am-period]").forEach(b => b.addEventListener("click", () => { state.period = b.dataset.amPeriod; draw(); }));
+    mount.querySelectorAll("[data-am-vessel]").forEach(b => b.addEventListener("click", () => {
+      const idx = Number(b.dataset.amVessel);
+      state.vessels[idx].status = state.vessels[idx].status === "Siap Berlayar" ? "Di Laut" : "Siap Berlayar";
+      draw();
+    }));
+    mount.querySelector("#am-add-catch-btn")?.addEventListener("click", () => {
+      state.extraCatch += 25;
+      draw();
+      showToast("Simulasi tangkapan +25 kg dicatat ke dashboard");
+    });
+  };
+  draw();
 }
 
 /* ==========================================================================
@@ -556,6 +945,12 @@ function openProjectModal(projectId) {
           </svg>
           <span>Lihat Tampilan Desain</span>
         </a>
+        ${["peduligula", "agrofriend", "paddlepals"].includes(project.id) ? `
+          <button type="button" class="btn btn-outline btn-modal-proto" data-jump-proto="${project.id}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span>Coba Prototipe</span>
+          </button>
+        ` : ''}
         ${project.certificateImage ? `
           <button type="button" class="btn btn-secondary btn-cert-preview" data-cert-img="${project.certificateImage}" data-cert-title="${project.certificateTitle || project.title}" data-cert-issuer="${project.certificateIssuer || 'ITASE 5.0'}" data-cert-details="${project.certificateDetails || ''}">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>

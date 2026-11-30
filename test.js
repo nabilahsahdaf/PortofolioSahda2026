@@ -67,6 +67,8 @@ async function runTests() {
     assert(htmlStr.includes('Nabilah Sahda Firjatullah'), 'HTML memuat nama Nabilah Sahda Firjatullah');
     assert(htmlStr.includes('id="typewriter-text"'), 'HTML memuat elemen typewriter-text');
     assert(htmlStr.includes('id="projects"'), 'HTML memuat section #projects');
+    assert(htmlStr.includes('id="prototype-studio"'), 'HTML memuat Interactive Prototype Studio');
+    assert(htmlStr.includes('class="bg-dot-grid"'), 'HTML memuat background designer dot-grid');
     assert(htmlStr.includes('id="certification"'), 'HTML memuat section #certification');
     assert(htmlStr.includes('id="publications"'), 'HTML memuat section #publications');
     assert(htmlStr.includes('id="btn-hero-cv"') && htmlStr.includes('assets/CV-Nabilah-Sahda-Firjatullah.pdf'), 'HTML bagian Home memuat tombol CV');
@@ -154,6 +156,7 @@ async function runTests() {
       assert(browserOutput.includes('skills-bento-grid'), 'Browser berhasil me-render layout bento ringkas pada bagian Skills');
       assert(browserOutput.includes('M12 5a3 3 0 1 0-5.997'), 'Browser berhasil me-render icon otak pada Critical Thinking');
       assert(browserOutput.includes('mapping business processes, and designing system workflows'), 'Browser berhasil me-render deskripsi About Me terbaru');
+      assert(browserOutput.includes('id="prototype-stage"') && browserOutput.includes('proto-device-phone'), 'Browser berhasil me-render simulasi prototipe interaktif');
       assert(browserOutput.includes('(Lulus)'), 'Browser berhasil me-render keterangan pendidikan kuliah Lulus');
     } else {
       console.log('  ⚠️ Edge path tidak ditemukan, melewatkan uji headless Edge.');

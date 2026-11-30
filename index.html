@@ -34,8 +34,12 @@
 
 <body>
 
-  <!-- Minimal Ambient Decor (Simple Dark Mode) -->
-  <div class="bg-ambient-decor" aria-hidden="true">
+  <!-- Interactive Designer Canvas & Aurora Ambient Background -->
+  <div class="bg-ambient-decor" id="bg-ambient-decor" aria-hidden="true">
+    <div class="bg-aurora-orb orb-1"></div>
+    <div class="bg-aurora-orb orb-2"></div>
+    <div class="bg-dot-grid"></div>
+    <div class="bg-cursor-glow" id="bg-cursor-glow"></div>
     <div class="stars-container" id="stars-container"></div>
   </div>
 
@@ -383,6 +387,28 @@
         <!-- Projects Grid -->
         <div class="projects-grid" id="projects-grid">
           <!-- Injected via JavaScript -->
+        </div>
+
+        <!-- Interactive Live UI/UX Prototype Studio -->
+        <div class="prototype-studio" id="prototype-studio">
+          <div class="prototype-studio-header">
+            <div>
+              <span class="section-tag">// INTERACTIVE UI/UX PROTOTYPES</span>
+              <h3 class="prototype-studio-title">Simulasi <span class="gradient-text">Prototipe Interaktif</span></h3>
+              <p class="prototype-studio-subtitle">
+                Coba langsung alur antarmuka dan micro-interaction proyek unggulan tanpa meninggalkan portofolio.
+              </p>
+            </div>
+            <div class="prototype-switcher" id="prototype-switcher" role="tablist" aria-label="Pilih Prototipe Proyek">
+              <button type="button" class="proto-tab active" data-proto="peduligula" role="tab" aria-selected="true">Peduli Gula (Mobile)</button>
+              <button type="button" class="proto-tab" data-proto="agrofriend" role="tab" aria-selected="false">AgroFriend (Web)</button>
+              <button type="button" class="proto-tab" data-proto="paddlepals" role="tab" aria-selected="false">Amarine (Dashboard)</button>
+            </div>
+          </div>
+
+          <div class="prototype-stage" id="prototype-stage">
+            <!-- Rendered interactively via JavaScript -->
+          </div>
         </div>
 
       </div>
