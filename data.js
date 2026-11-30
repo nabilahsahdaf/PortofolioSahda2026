@@ -38,7 +38,7 @@ const portfolioData = {
   },
 
   about: {
-    story: `**Information Systems** graduate from Universitas Pembangunan Nasional "Veteran" Jawa Timur with a strong focus on **UI/UX Design, User Flow, and Prototyping**. Gained hands-on experience through the MSIB Independent Study program as a **Web Development & UI/UX Design intern at Infinite Learning - PT Kinema Systrans Multimedia**, covering the application of Design Thinking, user needs identification, flowchart and wireframe creation, and prototyping using Figma. Also experienced as a **Data Analyst Intern at Dinas Komunikasi dan Informatika Provinsi Jawa Timur (Bidang Data dan Statistik)**, processing, cleaning, and visualizing sector data using Python, SQL, and Looker Studio. Skilled in cross-team collaboration, creative thinking, detail-oriented, and committed to delivering projects on time.`,
+    story: `I hold a bachelor’s degree in **Information Systems** from Universitas Pembangunan Nasional “Veteran” Jawa Timur, with a focus on **systems analysis and UI/UX design**. My skills include gathering user requirements, mapping business processes, and designing system workflows. During my Independent Study program at **Infinite Learning**, I translated user requirements into user flows, wireframes, and interactive Figma prototypes to guide web development. As a Data Analyst intern at **DISKOMINFO Jawa Timur**, I processed health data using Python and SQL and worked with my team to develop an interactive dashboard. I am accustomed to collaborating with teams and stakeholders to ensure that designs are clear to developers and meet user needs.`,
 
     quickInfo: [
       { label: "Domisili", value: "Kab. Bekasi, Jawa Barat, Indonesia" },

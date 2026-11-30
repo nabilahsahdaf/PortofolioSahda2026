@@ -153,6 +153,7 @@ async function runTests() {
       assert(browserOutput.includes('Requirement Gathering &amp; Elicitation') || browserOutput.includes('Requirement Gathering & Elicitation'), 'Browser berhasil me-render soft skill System Analyst');
       assert(browserOutput.includes('skills-bento-grid'), 'Browser berhasil me-render layout bento ringkas pada bagian Skills');
       assert(browserOutput.includes('M12 5a3 3 0 1 0-5.997'), 'Browser berhasil me-render icon otak pada Critical Thinking');
+      assert(browserOutput.includes('mapping business processes, and designing system workflows'), 'Browser berhasil me-render deskripsi About Me terbaru');
       assert(browserOutput.includes('(Lulus)'), 'Browser berhasil me-render keterangan pendidikan kuliah Lulus');
     } else {
       console.log('  ⚠️ Edge path tidak ditemukan, melewatkan uji headless Edge.');
