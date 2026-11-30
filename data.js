@@ -357,6 +357,69 @@ const portfolioData = {
       projectTitle: "Aplikasi Mobile 'Peduli Gula'",
       description: "Merancang inovasi aplikasi mobile kesehatan 'Peduli Gula' bersama 2 anggota tim. Bertanggung jawab penuh mulai dari riset kebutuhan penderita diabetes, arsitektur informasi, perancangan UI/UX, hingga pengujian prototipe interaktif di hadapan dewan juri."
     }
+  ],
+
+  publications: [
+    {
+      id: "pub-chatgpt-utaut2",
+      title: "ANALISIS PENERIMAAN DAN PENGGUNAAN CHATGPT PADA MAHASISWA BIDANG IT MENGGUNAKAN METODE UTAUT2 DAN TPB",
+      journal: "ZONAsi: Jurnal Sistem Informasi",
+      volumeIssue: "Vol. 8, No. 3",
+      year: "2026",
+      authors: "Nabilah Sahda Firjatullah, Anita Wulansari, Tri Puspa Rinjeni",
+      authorRole: "Penulis Pertama",
+      doi: "10.31849/j9z7z518",
+      url: "https://doi.org/10.31849/j9z7z518",
+      tags: ["UTAUT2", "TPB", "ChatGPT", "User Acceptance"]
+    },
+    {
+      id: "pub-prisma-genai",
+      title: "PRISMA Systematic Literature Review: Penerimaan Generative AI dalam Bidang Pendidikan",
+      journal: "Prosiding Seminar Nasional Informatika Bela Negara (SANTIKA)",
+      volumeIssue: "Vol. 6, No. 1",
+      year: "2026",
+      authors: "Nabilah Sahda Firjatullah",
+      authorRole: "Penulis Tunggal",
+      doi: "10.33005/santika.v6i1.949",
+      url: "https://doi.org/10.33005/santika.v6i1.949",
+      tags: ["PRISMA SLR", "Generative AI", "Pendidikan"]
+    },
+    {
+      id: "pub-logistock-oop",
+      title: "Analisis Desain Berbasis Objek Pada Pengembangan Aplikasi “Logistock” Untuk Sistem Informasi Manajemen Stok Barang Pada CV. Nuranech Jaya Gemilang Sidoarjo",
+      journal: "Innovative: Journal Of Social Science Research",
+      volumeIssue: "Vol. 4, No. 3",
+      year: "2024",
+      authors: "Hawa Shabilla Fanfa, Nabilah Sahda Firjatullah, Dika Maulana Putra Pratama, Anindo Saka Fitri",
+      authorRole: "Co-Author",
+      doi: "10.31004/innovative.v4i3.11768",
+      url: "https://doi.org/10.31004/innovative.v4i3.11768",
+      tags: ["Object-Oriented Design", "System Analysis", "Inventory"]
+    },
+    {
+      id: "pub-sman1-wonoayu-ppdioo",
+      title: "DESAIN DAN MANAJEMEN JARINGAN PADA SMA NEGERI 1 WONOAYU MENGGUNAKAN CISCO PACKET TRACER DENGAN METODE PPDIOO",
+      journal: "TEKTONIK: Jurnal Ilmu Teknik",
+      volumeIssue: "Vol. 1, No. 2",
+      year: "2024",
+      authors: "Nabilah Sahda Firjatullah, Dika Maulana Putra Pratama, Agussalim",
+      authorRole: "Penulis Pertama",
+      doi: "10.62017/tektonik.v1i2.662",
+      url: "https://doi.org/10.62017/tektonik.v1i2.662",
+      tags: ["Cisco Packet Tracer", "PPDIOO", "Network Design"]
+    },
+    {
+      id: "pub-teknologi-digital-pendidikan",
+      title: "Dampak Perkembangan Teknologi Digital Di Sektor Pendidikan",
+      journal: "Journal of Comprehensive Science (JCS)",
+      volumeIssue: "Vol. 2, No. 6",
+      year: "2023",
+      authors: "Muhhamad Satria Ramadhan, Salsa Diah Apriliani, Nabilah Sahda Firjatullah, Rakha Yolanda Puji Pratama",
+      authorRole: "Co-Author",
+      doi: "10.59188/jcs.v2i6.399",
+      url: "https://doi.org/10.59188/jcs.v2i6.399",
+      tags: ["Digital Technology", "Education", "Literature Study"]
+    }
   ]
 };
 

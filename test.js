@@ -68,6 +68,7 @@ async function runTests() {
     assert(htmlStr.includes('id="typewriter-text"'), 'HTML memuat elemen typewriter-text');
     assert(htmlStr.includes('id="projects"'), 'HTML memuat section #projects');
     assert(htmlStr.includes('id="certification"'), 'HTML memuat section #certification');
+    assert(htmlStr.includes('id="publications"'), 'HTML memuat section #publications');
     assert(htmlStr.includes('id="btn-hero-cv"') && htmlStr.includes('assets/CV-Nabilah-Sahda-Firjatullah.pdf'), 'HTML bagian Home memuat tombol CV');
 
     // 2. Test Stylesheet (/styles.css)
@@ -142,6 +143,11 @@ async function runTests() {
       assert(browserOutput.includes('Semi Finalis UI/UX Design Competition'), 'Browser berhasil me-render prestasi Semi Finalis UI/UX');
       assert(browserOutput.includes('assets/cert-bnsp.jpg'), 'Browser berhasil me-render sertifikat BNSP Junior Web Programmer');
       assert(browserOutput.includes('assets/CV-Nabilah-Sahda-Firjatullah.pdf'), 'Browser berhasil memuat tautan file CV di bagian Home');
+      assert(browserOutput.includes('https://doi.org/10.31849/j9z7z518'), 'Browser berhasil me-render publikasi jurnal UTAUT2 & TPB');
+      assert(browserOutput.includes('https://doi.org/10.33005/santika.v6i1.949'), 'Browser berhasil me-render publikasi jurnal PRISMA SLR');
+      assert(browserOutput.includes('https://doi.org/10.31004/innovative.v4i3.11768'), 'Browser berhasil me-render publikasi jurnal Logistock');
+      assert(browserOutput.includes('https://doi.org/10.62017/tektonik.v1i2.662'), 'Browser berhasil me-render publikasi jurnal PPDIOO Wonoayu');
+      assert(browserOutput.includes('https://doi.org/10.59188/jcs.v2i6.399'), 'Browser berhasil me-render publikasi jurnal Dampak Teknologi Digital');
       assert(browserOutput.includes('(Lulus)'), 'Browser berhasil me-render keterangan pendidikan kuliah Lulus');
     } else {
       console.log('  ⚠️ Edge path tidak ditemukan, melewatkan uji headless Edge.');

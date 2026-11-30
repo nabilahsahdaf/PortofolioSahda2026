@@ -23,6 +23,7 @@ if (typeof document !== "undefined") {
   renderSkills(data.skillsData);
   renderProjects(data.projects);
   renderEducationAndCertifications(data.education, data.certifications, data.trainings);
+  renderPublications(data.publications);
   renderAchievements(data.achievements);
   renderContactSection(data.profile);
   initNavScroll();
@@ -751,7 +752,54 @@ function renderEducationAndCertifications(education, certifications, trainings) 
 }
 
 /* ==========================================================================
-   11. ACHIEVEMENTS SECTION RENDER
+   11. PUBLICATIONS SECTION RENDER
+   ========================================================================== */
+function renderPublications(publications) {
+  const container = document.getElementById("publications-container");
+  if (!container || !publications) return;
+
+  container.innerHTML = publications.map((pub, idx) => {
+    const numberLabel = String(idx + 1).padStart(2, "0");
+    const highlightedAuthors = pub.authors.replace(
+      "Nabilah Sahda Firjatullah",
+      '<strong class="pub-author-self">Nabilah Sahda Firjatullah</strong>'
+    );
+    const isLeadAuthor = pub.authorRole === "Penulis Pertama" || pub.authorRole === "Penulis Tunggal";
+
+    return `
+      <article class="publication-card">
+        <div class="pub-index-col">
+          <span class="pub-index-num">${numberLabel}</span>
+          <span class="pub-year-pill">${pub.year}</span>
+        </div>
+        <div class="pub-body">
+          <div class="pub-meta-row">
+            <span class="pub-journal-name">${pub.journal}${pub.volumeIssue ? ` • ${pub.volumeIssue}` : ""}</span>
+            <span class="pub-role-pill ${isLeadAuthor ? "lead" : ""}">${pub.authorRole}</span>
+          </div>
+          <h3 class="pub-title">${pub.title}</h3>
+          <p class="pub-authors">Penulis: ${highlightedAuthors}</p>
+          <div class="pub-footer-row">
+            <div class="pub-tags-group">
+              ${pub.tags.map(t => `<span class="project-tag">${t}</span>`).join("")}
+            </div>
+            <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="btn-cert-preview pub-doi-btn" aria-label="Buka jurnal ${pub.title} melalui DOI">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              <span>DOI: ${pub.doi}</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* ==========================================================================
+   12. ACHIEVEMENTS SECTION RENDER
    ========================================================================== */
 function renderAchievements(achievements) {
   const container = document.getElementById("achievements-container");
