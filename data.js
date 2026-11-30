@@ -58,7 +58,7 @@ const portfolioData = {
       {
         title: "Critical Thinking",
         description: "Mampu menganalisis masalah dan menyusun solusi berbasis data maupun riset pengguna.",
-        icon: "moon"
+        icon: "brain"
       },
       {
         title: "Time Management",
