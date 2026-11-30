@@ -333,14 +333,14 @@ function renderSkills(skillsData) {
         return `
           <div class="skill-pillar-card" data-pillar="${cat.id}">
             <div class="skill-pillar-header">
-              <div class="skill-pillar-title-group">
-                <div class="skill-icon-box pillar">${getSkillIconSVG(cat.icon, 22)}</div>
-                <div>
+              <div class="skill-icon-box pillar">${getSkillIconSVG(cat.icon, 22)}</div>
+              <div class="skill-pillar-head-text">
+                <div class="skill-pillar-title-row">
                   <h3 class="skill-pillar-title">${cat.name}</h3>
-                  <p class="skill-pillar-tagline">${cat.tagline || ""}</p>
+                  <span class="skill-count-pill">${catItems.length} Skill</span>
                 </div>
+                <p class="skill-pillar-tagline">${cat.tagline || ""}</p>
               </div>
-              <span class="skill-count-pill">${catItems.length} Skill</span>
             </div>
             <ul class="skill-compact-list">
               ${catItems.map(skill => `

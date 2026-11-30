@@ -1495,24 +1495,29 @@ img {
 .skill-pillar-header {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--border-color);
 }
 
-.skill-pillar-title-group {
+.skill-pillar-head-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.skill-pillar-title-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 3px;
 }
 
 .skill-pillar-title {
   font-size: 1.05rem;
   font-weight: 800;
   color: var(--text-primary);
-  margin-bottom: 2px;
+  margin-bottom: 0;
 }
 
 .skill-pillar-tagline {

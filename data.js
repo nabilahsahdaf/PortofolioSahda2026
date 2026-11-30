@@ -229,7 +229,7 @@ const portfolioData = {
   skillsData: {
     categories: [
       { id: "uiux", name: "UI/UX & Product Design", tagline: "Riset pengguna, arsitektur informasi, & prototipe interaktif", icon: "palette" },
-      { id: "soft", name: "System Analyst", tagline: "Analisis kebutuhan sistem, pemodelan proses, & komunikasi stakeholder", icon: "workflow" },
+      { id: "soft", name: "System Analyst", tagline: "Analisis kebutuhan, pemodelan proses, & komunikasi stakeholder", icon: "workflow" },
       { id: "data", name: "Data Analysis & Viz", tagline: "Pengolahan dataset, EDA, dan visualisasi dashboard interaktif", icon: "chart" },
       { id: "tech", name: "Web & Technical", tagline: "Implementasi antarmuka web modern yang responsif", icon: "code" }
     ],
